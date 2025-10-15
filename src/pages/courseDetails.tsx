@@ -62,7 +62,7 @@ const CourseDetails: React.FC<CourseDetailsProps> = () => {
   const [quizUnlockedByUser, setQuizUnlockedByUser] = useState<boolean>(false)
   
   // Quiz timer states
-  const [quizTimeRemaining, setQuizTimeRemaining] = useState<number>(120) // 2 minutes in seconds (for testing)
+  const [quizTimeRemaining, setQuizTimeRemaining] = useState<number>(3600) // 1 hour in seconds
   const [quizTimerActive, setQuizTimerActive] = useState<boolean>(false)
   const [quizTimerExpired, setQuizTimerExpired] = useState<boolean>(false)
   const quizTimerRef = useRef<NodeJS.Timeout | null>(null)
@@ -96,7 +96,7 @@ const CourseDetails: React.FC<CourseDetailsProps> = () => {
   const startQuizTimer = () => {
     setQuizTimerActive(true)
     setQuizTimerExpired(false)
-    setQuizTimeRemaining(120) // Reset to 2 minutes (for testing)
+    setQuizTimeRemaining(3600) // Reset to 1 hour
     
     quizTimerRef.current = setInterval(() => {
       setQuizTimeRemaining(prev => {
@@ -2881,7 +2881,7 @@ const CourseDetails: React.FC<CourseDetailsProps> = () => {
                                     setQuizAnswers({})
                                     setQuizProgress(0)
                                     // Restart timer for retake
-                                    setQuizTimeRemaining(120)
+                                    setQuizTimeRemaining(3600)
                                     setQuizTimerExpired(false)
                                     startQuizTimer()
                                   }}>
@@ -3670,7 +3670,7 @@ const CourseDetails: React.FC<CourseDetailsProps> = () => {
                                     setQuizAnswers({})
                                     setQuizProgress(0)
                                     // Restart timer for retake
-                                    setQuizTimeRemaining(120)
+                                    setQuizTimeRemaining(3600)
                                     setQuizTimerExpired(false)
                                     startQuizTimer()
                                   }}>
