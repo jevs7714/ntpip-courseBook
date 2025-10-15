@@ -1,6 +1,7 @@
 // import React from 'react'
 import DashNav from '../navigation/dashNav'
 import './defAcro.css'
+import acronymsPdf from '../assets/Definition of Acronyms.pdf'
 
 const DefAcro = () => {
   return (
@@ -51,7 +52,7 @@ const DefAcro = () => {
                   className="pdf-action-btn download-btn"
                   onClick={() => {
                     const link = document.createElement('a')
-                    link.href = '/src/assets/Definition of Acronyms.pdf'
+                    link.href = acronymsPdf
                     link.download = 'Definition of Acronyms.pdf'
                     link.click()
                   }}
@@ -62,7 +63,7 @@ const DefAcro = () => {
                 <button 
                   className="pdf-action-btn open-btn"
                   onClick={() => {
-                    window.open('/src/assets/Definition of Acronyms.pdf', '_blank')
+                    window.open(acronymsPdf, '_blank')
                   }}
                 >
                   <span className="btn-icon">🔗</span>
@@ -73,7 +74,7 @@ const DefAcro = () => {
             
             <div className="pdf-container">
               <iframe
-                src="/src/assets/Definition of Acronyms.pdf#toolbar=1&navpanes=1&scrollbar=1"
+                src={`${acronymsPdf}#toolbar=1&navpanes=1&scrollbar=1`}
                 className="pdf-iframe"
                 title="Definition of Acronyms"
                 width="100%"
