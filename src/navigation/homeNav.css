@@ -1,0 +1,120 @@
+/* HomeNav Component Styles */
+
+.header {
+  background: white;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+}
+
+.logo-section .ntpip-logo {
+  font-size: 2.2rem;
+  font-weight: bold;
+  color: #8B0000;
+  text-decoration: none;
+}
+
+.navigation {
+  display: flex;
+  gap: 2rem;
+}
+
+#home-header .navigation .header-nav-link {
+  text-decoration: none !important;
+  color: #333 !important;
+  font-weight: 500 !important;
+  background: white !important;
+  background-color: white !important;
+  padding: 0.5rem 1rem !important;
+  border-radius: 4px !important;
+  transition: color 0.3s ease !important;
+}
+
+#home-header .navigation .header-nav-link:hover {
+  color: #8B0000 !important;
+  background: white !important;
+  background-color: white !important;
+}
+
+/* Override any conflicting .nav-link styles */
+#home-header .navigation .nav-link {
+  background: white !important;
+  background-color: white !important;
+  color: #333 !important;
+}
+
+
+
+.auth-buttons {
+  display: flex;
+  gap: 1rem;
+}
+
+.btn {
+  padding: 0.5rem 1.5rem;
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-login {
+  background: #8B0000;
+  color: white;
+}
+
+.btn-register {
+  background: #0066CC;
+  color: white;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .header-content {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 0 1rem;
+  }
+  
+  .navigation {
+    order: 3;
+    gap: 1rem;
+  }
+  
+  .official-logos {
+    order: 2;
+  }
+  
+  .auth-buttons {
+    order: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-content {
+    padding: 0 0.5rem;
+  }
+  
+
+  
+  .ntpip-logo {
+    font-size: 1.7rem;
+  }
+}

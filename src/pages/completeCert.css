@@ -1,0 +1,299 @@
+/* Complete Certificate Page Styles */
+.complete-cert-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Loading Spinner Animation */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Main Content Layout */
+.complete-cert-main-content {
+  display: flex;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  min-height: calc(100vh - 171px);
+  margin-top: 171px;
+  z-index: 1;
+}
+
+.complete-cert-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 2rem;
+  margin-left: 320px;
+  width: calc(100% - 320px);
+  border-left: 2px solid #e9ecef;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* Congratulations Header */
+.congratulations-header {
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  padding: 3rem;
+  border-radius: 20px;
+  box-shadow: 0 12px 40px rgba(30, 60, 114, 0.3);
+  text-align: center;
+  color: white;
+  position: relative;
+  overflow: hidden;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.congrats-animation {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 1.5rem;
+  font-size: 3rem;
+}
+
+.confetti {
+  animation: bounce 1s ease-in-out infinite;
+  display: inline-block;
+}
+
+.confetti:nth-child(1) { animation-delay: 0s; }
+.confetti:nth-child(2) { animation-delay: 0.1s; }
+.confetti:nth-child(3) { animation-delay: 0.2s; }
+.confetti:nth-child(4) { animation-delay: 0.3s; }
+.confetti:nth-child(5) { animation-delay: 0.4s; }
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.congrats-title {
+  font-size: 3rem;
+  font-weight: 700;
+  margin: 0 0 1rem 0;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  animation: scaleIn 0.8s ease-out 0.3s both;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.congrats-subtitle {
+  font-size: 1.4rem;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.95);
+  line-height: 1.6;
+  animation: fadeIn 1s ease-out 0.5s both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Certificate Section */
+.certificate-section {
+  background: white;
+  padding: 2rem;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+  animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+
+.certificate-card {
+  margin: 0 auto 2rem;
+}
+
+/* Certificate Actions */
+.cert-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 1rem;
+}
+
+.print-cert-button,
+.back-courses-button {
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.print-cert-button {
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  color: white;
+}
+
+.print-cert-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(30, 60, 114, 0.4);
+}
+
+.back-courses-button {
+  background: white;
+  color: #333;
+  border: 2px solid #e9ecef;
+}
+
+.back-courses-button:hover {
+  border-color: #1e3c72;
+  color: #1e3c72;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(30, 60, 114, 0.2);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .complete-cert-content {
+    margin-left: 0;
+    width: 100%;
+    padding: 1.5rem;
+  }
+  
+  .certificate-card {
+    overflow-x: auto;
+  }
+  
+  .cert-actions {
+    flex-direction: column;
+  }
+  
+  .print-cert-button,
+  .back-courses-button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .congratulations-header {
+    padding: 2rem 1.5rem;
+  }
+  
+  .congrats-title {
+    font-size: 2rem;
+  }
+  
+  .congrats-subtitle {
+    font-size: 1.1rem;
+  }
+  
+  .congrats-animation {
+    font-size: 2rem;
+    gap: 1rem;
+  }
+}
+
+/* No print for action buttons */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+  
+  html, body {
+    width: 210mm;
+    height: 297mm;
+    margin: 0;
+    padding: 0;
+  }
+  
+  .cert-actions,
+  .congratulations-header,
+  .dashboard-header,
+  .dashboard-sidebar {
+    display: none !important;
+  }
+  
+  .complete-cert-page {
+    background: white !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  
+  .complete-cert-main-content {
+    margin-top: 0 !important;
+    margin-left: 0 !important;
+    min-height: auto !important;
+    width: 100% !important;
+    padding: 0 !important;
+  }
+  
+  .complete-cert-content {
+    margin-left: 0 !important;
+    width: 100% !important;
+    padding: 0 !important;
+    border: none !important;
+    background: white !important;
+  }
+  
+  .certificate-section {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+  
+  .certificate-card {
+    box-shadow: none !important;
+    border: 2px solid #1e3c72 !important;
+    border-radius: 0 !important;
+    page-break-inside: avoid !important;
+    width: 100% !important;
+    max-width: 190mm !important;
+    min-height: auto !important;
+    margin: 0 auto !important;
+    padding: 15mm 12mm !important;
+  }
+  
+  .certificate-card > div {
+    padding: 15px 12px !important;
+    max-width: 100% !important;
+  }
+  
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
